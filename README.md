@@ -47,7 +47,10 @@ src/
 dotnet test FIAP.Hackaton.ONG.BFF.slnx
 ```
 
-São 19 testes: cache hit/miss, composição dos três dashboards, série diária no fuso de Brasília, anonimização, invalidação de cache por evento e roteamento das mensagens.
+- **19 testes unitários:** cache hit/miss, composição dos três dashboards, série diária no fuso de Brasília, anonimização, invalidação de cache por evento e roteamento das mensagens.
+- **6 testes de integração com MongoDB real** (Testcontainers, `Integration/`): evento de campanha mais antigo não sobrescreve o read model; `doacao.recebida` atrasada não reverte uma doação já processada; `$max` no valor arrecadado com eventos fora de ordem; agregações de totais, status, ranking e apoios por doador; consultas vazias; série temporal filtrada por data e campanha.
+
+Os testes de integração precisam de Docker: rodam sempre na CI e são ignorados localmente quando não há Docker.
 
 ## Métricas próprias
 
